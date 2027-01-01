@@ -1,83 +1,131 @@
-# FinTrack Pro — MERN Personal Finance Manager
 
-FinTrack is a personal finance application built with React, Express, MongoDB and JWT authentication. This upgrade keeps the existing `credit` / `debit` transaction model compatible while adding subcategories and planning features.
 
-## Included features
+# FinTrack-Pro 💰
 
-- Register, login, persistent JWT session, profile name and password update
-- Dashboard with balance, income, expense, recent activity and six-month cash-flow bars
-- Add, edit, delete, search and filter transactions
-- Income and expense subcategories, dates, notes and payment methods
-- Reports with monthly cash flow, category spending, savings-rate insights and CSV export
-- Budget planner with category/month limits and 80% / 100% warning notifications
-- Savings goals with contributions and progress
-- Recurring transaction templates (weekly/monthly/yearly), pause/resume and explicit due-item processing
-- Notifications for budget thresholds and upcoming recurring items
-- Built-in Money Assistant with rule-based answers from your saved transaction data (no external AI API required)
-- Light/dark theme stored in browser preferences
-- Responsive desktop and mobile layout
+### Smart Personal Finance Management System
 
-## Requirements
+FinTrack-Pro is a full-stack personal finance management application designed to help users track their income, manage expenses, monitor their financial activities and make better money-management decisions.
 
-- Node.js 20 or 22 LTS recommended
-- MongoDB Atlas or a local MongoDB instance
-- npm
+## ✨ Features
 
-## Setup
+- **User Authentication:** Secure registration and login.
+- **Dashboard:** Overview of income, expenses and available balance.
+- **Income Management:** Record and manage income transactions.
+- **Expense Management:** Track daily expenses.
+- **Transaction History:** View recorded financial transactions.
+- **Financial Reports:** Analyze income and expenses.
+- **Budget Management:** Create and manage budgets.
+- **Savings Goals:** Set and track savings targets.
+- **Recurring Transactions:** Manage recurring financial entries.
+- **Notifications:** Financial activity notifications.
+- **Money Assistant:** Ask questions about income, expenses, balance, monthly spending and savings rate.
 
-1. Extract the project.
-2. In `backend`, copy `.env.example` to `.env` and set your own `MONGO_URI` and a random `JWT_SECRET` (at least 32 characters). Do not share or commit `.env`.
-3. Install and run the backend:
+## 🛠️ Tech Stack
 
-   ```bash
-   cd backend
-   npm install
-   npm start
-   ```
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Authentication | JWT, bcrypt |
+| API | REST API |
+| Tools | Git, GitHub, VS Code, Postman |
 
-4. Open a second terminal and install/run the frontend:
+## 📁 Project Structure
 
-   ```bash
-   cd frontend
-   npm install
-   npm start
-   ```
+```text
+FinTrack-Pro/
+│
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── config/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
+│
+└── README.md
+```
 
-5. Open http://localhost:3000. The backend health check is http://localhost:5000/api/health.
+## ⚙️ Installation and Setup
 
-The frontend defaults to `http://localhost:5000`. For a different backend URL, create `frontend/.env` with `REACT_APP_API_URL=https://your-api-host` and restart the frontend.
+### 1. Clone the repository
 
-For a deployed frontend, set `CLIENT_ORIGIN` in the backend `.env` to the exact frontend origin. Multiple origins can be comma-separated.
+```bash
+git clone https://github.com/sujatadhebe123/FinTrack-Pro.git
+cd FinTrack-Pro
+```
 
-## Existing data compatibility
+### 2. Backend Setup
 
-- Existing transaction `category` values (`credit` / `debit`, including legacy capitalized values) are retained.
-- New `subcategory`, `paymentMethod` and `notes` fields are optional/defaulted, so old transaction documents remain readable.
-- Existing user documents and password hashes are preserved.
-- New Budget, SavingsGoal and RecurringTransaction collections are created automatically when first used.
-- After changing `JWT_SECRET`, existing sessions expire and users must log in again. This does not delete user or transaction records.
+```bash
+cd backend
+npm install
+```
 
-## API overview
+Create a `.env` file inside the backend folder:
 
-All routes below except register/login require `Authorization: Bearer <token>`.
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_secret
+CLIENT_ORIGIN=http://localhost:3000
+```
 
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-- `PUT /api/auth/profile`, `PUT /api/auth/password`
-- `GET /api/expenses`, `POST /api/expenses`, `PUT /api/expenses/:id`, `DELETE /api/expenses/:id`, `GET /api/expenses/summary`
-- `GET /api/budgets`, `POST /api/budgets`, `DELETE /api/budgets/:id`
-- `GET /api/goals`, `POST /api/goals`, `PUT /api/goals/:id`, `DELETE /api/goals/:id`
-- `GET /api/recurring`, `POST /api/recurring`, `PATCH /api/recurring/:id`, `DELETE /api/recurring/:id`, `POST /api/recurring/process-due`
-- `GET /api/notifications`, `GET /api/reports/overview`
+Start the backend:
 
-Recurring items are not silently posted in the background. The user explicitly presses **Process due items**. The server uses an occurrence key and a unique index to prevent duplicate entries on repeated processing.
+```bash
+node server.js
+```
 
-## Exporting PDF
+### 3. Frontend Setup
 
-Reports has a **Save PDF** action that opens the browser print dialog. Choose **Save as PDF** as the destination. Transactions and Reports also support CSV export.
+Open another terminal:
 
-## Security notes
+```bash
+cd frontend
+npm install
+npm start
+```
 
-- Never commit `.env`, database credentials or API keys.
-- JWT signing has no hardcoded fallback secret.
-- Protected database operations are scoped to the authenticated user.
-- Validate production deployment origins using `CLIENT_ORIGIN`.
+The application will normally run at:
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:5000
+
+## 🔐 Environment Variables
+
+Never upload your actual `.env` file or database credentials to GitHub.
+
+Use `.env.example` to document the required environment variables without exposing secrets.
+
+## 🚀 Future Enhancements
+
+- Advanced financial analytics.
+- Improved spending insights.
+- Enhanced data visualization.
+- Additional financial planning tools.
+
+## 👩‍💻 Author
+
+**Sujata Soma Dhebe**
+
+Information Technology Engineering Student
+
+GitHub: [@sujatadhebe123](https://github.com/sujatadhebe123)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
+
